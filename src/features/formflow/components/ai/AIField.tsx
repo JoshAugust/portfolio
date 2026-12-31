@@ -63,7 +63,8 @@ export function AIField({
   useEffect(() => {
     if (isActive && inputRef.current) {
       const timer = setTimeout(() => {
-        inputRef.current?.focus();
+        // preventScroll: the first field is active on load, so a plain focus() opens the page halfway down
+        inputRef.current?.focus({ preventScroll: true });
       }, AI_TIMING.autoAdvanceDelay / 2);
       return () => clearTimeout(timer);
     }

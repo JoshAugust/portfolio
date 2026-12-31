@@ -1,13 +1,11 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Index from './pages/Index';
+import NotFound from './pages/NotFound';
 
-const OrchestraPage = lazy(() => import('./pages/Orchestra'));
 const ProspectorPage = lazy(() => import('./pages/Prospector'));
 const PokerPage = lazy(() => import('./pages/Poker'));
 const PokerAdminPage = lazy(() => import('./pages/PokerAdmin'));
-const FinchexPage = lazy(() => import('./pages/Finchex'));
-const MusicPage = lazy(() => import('./pages/Music'));
 const FormFlowPage = lazy(() => import('./features/formflow'));
 
 const PageFallback = ({ label }: { label: string }) => (
@@ -25,14 +23,6 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Index />} />
-        <Route
-          path="/orchestra"
-          element={
-            <Suspense fallback={<PageFallback label="Loading Orchestra…" />}>
-              <OrchestraPage />
-            </Suspense>
-          }
-        />
         <Route
           path="/prospector"
           element={
@@ -58,22 +48,6 @@ function App() {
           }
         />
         <Route
-          path="/finchex"
-          element={
-            <Suspense fallback={<PageFallback label="Loading Finchex…" />}>
-              <FinchexPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/music"
-          element={
-            <Suspense fallback={<PageFallback label="Loading Music…" />}>
-              <MusicPage />
-            </Suspense>
-          }
-        />
-        <Route
           path="/formflow"
           element={
             <Suspense fallback={<PageFallback label="Loading FormFlow…" />}>
@@ -81,6 +55,7 @@ function App() {
             </Suspense>
           }
         />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

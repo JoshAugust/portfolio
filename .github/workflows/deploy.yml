@@ -45,18 +45,12 @@ jobs:
       - name: SPA routing — copy index.html to all client-side routes
         run: |
           cp dist/index.html dist/404.html
-          mkdir -p dist/orchestra
-          cp dist/index.html dist/orchestra/index.html
           mkdir -p dist/prospector
           cp dist/index.html dist/prospector/index.html
           mkdir -p dist/poker
           cp dist/index.html dist/poker/index.html
           mkdir -p dist/poker/admin
           cp dist/index.html dist/poker/admin/index.html
-          mkdir -p dist/finchex
-          cp dist/index.html dist/finchex/index.html
-          mkdir -p dist/music
-          cp dist/index.html dist/music/index.html
           mkdir -p dist/formflow
           cp dist/index.html dist/formflow/index.html
 
