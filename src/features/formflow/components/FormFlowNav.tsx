@@ -19,15 +19,8 @@ export function FormFlowNav() {
             FormFlow
           </span>
 
-          {/* Right: View Source link */}
-          <a
-            href="https://github.com/JoshAugust/formflow"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-[#6C63FF] hover:text-[#8B84FF] transition-colors py-3 pl-4"
-          >
-            View Source
-          </a>
+          {/* Right: spacer that keeps the label centred */}
+          <span className="w-20" aria-hidden="true" />
         </div>
       </div>
     </nav>

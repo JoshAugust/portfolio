@@ -1,6 +1,9 @@
 import { useState, useCallback, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Palette, Radio } from "lucide-react";
+import { Palette } from "lucide-react";
+
+const MUSIC_URL = "https://linktr.ee/secondsunset";
+const inlineLink = "underline decoration-1 underline-offset-4 hover:text-destructive transition-colors";
 
 const PALETTES = [
   { // Default Dark
@@ -54,7 +57,7 @@ const ColorPaletteButton = () => {
   return (
     <button
       onClick={randomizeColor}
-      className="fixed left-6 md:left-8 lg:left-12 top-1/2 -translate-y-1/2 z-50 p-3 border border-border rounded-full hover:bg-muted transition-colors opacity-50 hover:opacity-100 bg-background cursor-pointer shadow-sm hover:shadow-md"
+      className="fixed left-6 md:left-8 lg:left-12 bottom-6 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-50 p-3 border border-border rounded-full hover:bg-muted transition-colors opacity-50 hover:opacity-100 bg-background cursor-pointer shadow-sm hover:shadow-md"
       title="Randomize Color Palette"
     >
       <Palette className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" />
@@ -106,23 +109,24 @@ const Highlight = ({ children, isRevealed }: HighlightProps) => {
   );
 };
 
+const navClass = "hover:text-foreground transition-colors";
+
 const NavBar = () => (
-  <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-5 md:px-12">
-    <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 text-[11px] tracking-[0.2em] uppercase text-muted-foreground font-mono">
-      <Link to="/poker" className="hover:text-foreground transition-colors">Poker</Link>
-      <Link to="/prospector" className="hover:text-foreground transition-colors">Prospector</Link>
-      <Link to="/finchex" className="hover:text-foreground transition-colors">Finchex</Link>
-      <Link to="/music" className="hover:text-foreground transition-colors">Music</Link>
+  <nav className="fixed top-0 left-0 right-0 z-50 flex items-start justify-between gap-4 px-6 py-5 md:px-12">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-8 pt-1.5 text-[11px] tracking-[0.2em] uppercase text-muted-foreground font-mono">
+      <Link to="/poker" className={navClass}>Poker</Link>
+      <Link to="/formflow" className={navClass}>FormFlow</Link>
+      <Link to="/prospector" className={navClass}>Prospector</Link>
+      <a href={MUSIC_URL} target="_blank" rel="noopener noreferrer" className={navClass}>Music</a>
     </div>
-    <div className="flex items-center gap-2">
-      <Link
-        to="/orchestra"
-        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-border hover:bg-muted transition-colors text-[11px] tracking-[0.15em] uppercase font-mono text-muted-foreground hover:text-foreground"
-      >
-        <Radio className="w-3.5 h-3.5" style={{ color: '#FF5C00' }} />
-        Orchestra
-      </Link>
-    </div>
+    <a
+      href="https://wiskers.click"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="shrink-0 px-3 py-1.5 rounded-full border border-border hover:bg-muted transition-colors text-[11px] tracking-[0.15em] font-mono text-muted-foreground hover:text-foreground"
+    >
+      wiskers
+    </a>
   </nav>
 );
 
@@ -150,36 +154,33 @@ const Index = () => {
           <span>Hello! I'm </span>
           <KeywordBadge onHover={() => reveal(1)}>JOSHUA</KeywordBadge>
 
-          <span className={blur(1)}> Augustine. I build <Highlight isRevealed={revealed.has(1)}>agentic AI systems</Highlight> and I'm a </span>
+          <span className={blur(1)}> Augustine. I'm co-founder and CEO of <a href="https://wiskers.click" target="_blank" rel="noopener noreferrer" className={inlineLink}>wiskers</a>, where we turn B2B ads into <Highlight isRevealed={revealed.has(1)}>short interactive experiences</Highlight>. I did my MBA at </span>
           <KeywordBadge onHover={() => reveal(2)}>CAMBRIDGE</KeywordBadge>
 
-          <span className={blur(2)}> MBA candidate. My background is in Mechanical </span>
+          <span className={blur(2)}> and studied Mechanical </span>
           <KeywordBadge onHover={() => reveal(3)}>ENGINEERING</KeywordBadge>
 
-          <span className={blur(3)}>, but I fell in love with everything at the intersection of AI and </span>
+          <span className={blur(3)}> before that, but I fell in love with everything at the intersection of AI and </span>
           <KeywordBadge onHover={() => reveal(4)}>STRATEGY</KeywordBadge>
 
-          <span className={blur(4)}>. I'm part of the <Highlight isRevealed={revealed.has(4)}>OpenClaw</Highlight> open-source community, building tools for autonomous </span>
-          <KeywordBadge onHover={() => reveal(5)}>AGENTS</KeywordBadge>
+          <span className={blur(4)}>. I've consulted on AI for <Highlight isRevealed={revealed.has(4)}>the Daily Mail</Highlight> and led AI solutions at <Highlight isRevealed={revealed.has(4)}>Corgi Insurance</Highlight>. Earlier, I bridged the gap between engineering and non-technical </span>
+          <KeywordBadge onHover={() => reveal(5)}>STAKEHOLDERS</KeywordBadge>
 
-          <span className={blur(5)}> — from <Highlight isRevealed={revealed.has(5)}>multi-agent orchestration</Highlight> to real-time control interfaces. Before that, I bridged the gap between engineering and non-technical </span>
-          <KeywordBadge onHover={() => reveal(6)}>STAKEHOLDERS</KeywordBadge>
+          <span className={blur(5)}> to drive adoption of agile methodologies at enterprise scale. I've managed </span>
+          <KeywordBadge onHover={() => reveal(6)}>CAMPAIGNS</KeywordBadge>
 
-          <span className={blur(6)}> to drive adoption of agile methodologies at enterprise scale. I've managed </span>
-          <KeywordBadge onHover={() => reveal(7)}>CAMPAIGNS</KeywordBadge>
+          <span className={blur(6)}> for <Highlight isRevealed={revealed.has(6)}>VISA, Broadcom, M&amp;S, and Halfords</Highlight> — handling <Highlight isRevealed={revealed.has(6)}>28-million-record</Highlight> </span>
+          <KeywordBadge onHover={() => reveal(7)}>ECOSYSTEMS</KeywordBadge>
 
-          <span className={blur(7)}> for <Highlight isRevealed={revealed.has(7)}>VISA, Broadcom, M&amp;S, and Halfords</Highlight> — handling <Highlight isRevealed={revealed.has(7)}>28-million-record</Highlight> </span>
-          <KeywordBadge onHover={() => reveal(8)}>ECOSYSTEMS</KeywordBadge>
+          <span className={blur(7)}>. I also build things you can </span>
+          <KeywordBadge onHover={() => reveal(8)}>TRY</KeywordBadge>
 
-          <span className={blur(8)}>. I also build things: multi-agent pipelines, financial modelling tools, and AI-powered </span>
-          <KeywordBadge onHover={() => reveal(9)}>CRMs</KeywordBadge>
+          <span className={blur(8)}>: a <Link to="/formflow" className={inlineLink}>form you fill in plain English</Link>, a <Link to="/prospector" className={inlineLink}>sales-prospecting demo</Link> and a <Link to="/poker" className={inlineLink}>poker quiz</Link>. Oh, and I'm a music </span>
+          <KeywordBadge onHover={() => reveal(9)}>PRODUCER</KeywordBadge>
 
-          <span className={blur(9)}>. Oh, and I'm a music </span>
-          <KeywordBadge onHover={() => reveal(10)}>PRODUCER</KeywordBadge>
-
-          <span className={blur(10)}> with songs on </span>
+          <span className={blur(9)}> with songs on </span>
           <a
-            href="https://linktr.ee/secondsunset"
+            href={MUSIC_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="badge-keyword no-underline hover:scale-105 transition-transform inline-flex"
@@ -187,17 +188,17 @@ const Index = () => {
           >
             STREAMING SERVICES
           </a>
-          <span className={blur(10)}>.</span>
+          <span className={blur(9)}>.</span>
         </p>
 
         <div className="mt-10 text-[0.95rem] md:text-[1.2rem] lg:text-[1.35rem] font-display">
           <p>
-            <span className={blur(11)}>I live in </span>
-            <KeywordBadge onHover={() => reveal(11)}>CAMBRIDGE</KeywordBadge>
+            <span className={blur(10)}>I live in </span>
+            <KeywordBadge onHover={() => reveal(10)}>CAMBRIDGE</KeywordBadge>
           </p>
           <p className="mt-4 text-[0.75rem] md:text-[0.85rem] text-muted-foreground">
-            <span className={blur(12)}>You can find me at </span>
-            <KeywordBadge onHover={() => reveal(12)}>ja892@jbs.cam.ac.uk</KeywordBadge>
+            <span className={blur(11)}>You can find me at </span>
+            <KeywordBadge onHover={() => reveal(11)}>ja892@jbs.cam.ac.uk</KeywordBadge>
           </p>
         </div>
       </main>
